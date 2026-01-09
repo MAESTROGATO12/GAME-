@@ -3,164 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alpha Cube - Juego de Curiosidad</title>
+<title>Alpha Cube - Coming Soon</title>
 <style>
-  /* Reset básico */
   * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
 
   body {
-    background: #111;
-    color: #eee;
-    line-height: 1.6;
-  }
-
-  header {
-    background: #222;
-    padding: 20px;
-    text-align: center;
-  }
-
-  header h1 {
-    color: #fff;
-    font-size: 2em;
-    margin-bottom: 10px;
-  }
-
-  header p {
-    color: #aaa;
-    font-size: 1em;
-  }
-
-  .hero {
-    height: 60vh;
-    background: url('https://i.imgur.com/qYlXU0p.png') center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #fff;
-    position: relative;
-  }
-
-  .hero::after {
-    content:'';
-    position:absolute;
-    inset:0;
-    background: rgba(0,0,0,0.5);
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-content h2 {
-    font-size: 2em;
-    margin-bottom: 20px;
-  }
-
-  .hero-content a {
-    display:inline-block;
-    padding:12px 30px;
-    background:#ff4c4c;
-    color:#fff;
-    text-decoration:none;
-    border-radius:5px;
-    font-weight:bold;
-    transition:0.3s;
-  }
-
-  .hero-content a:hover {
-    background:#ff1a1a;
-  }
-
-  section {
-    padding:50px 20px;
-    max-width:1000px;
-    margin:0 auto;
-  }
-
-  section h3 {
-    font-size:1.8em;
-    margin-bottom:20px;
-    color:#fff;
-    text-align:center;
-  }
-
-  section p {
-    color:#ccc;
-    text-align:center;
-    margin-bottom:20px;
-  }
-
-  .screenshots {
+    background:#111;
+    color:#eee;
+    overflow:hidden;
     display:flex;
-    flex-wrap:wrap;
+    flex-direction:column;
+    align-items:center;
     justify-content:center;
-    gap:15px;
-  }
-
-  .screenshots img {
-    width:300px;
-    border-radius:10px;
-    box-shadow:0 0 15px rgba(0,0,0,0.6);
-    transition:0.3s;
-  }
-
-  .screenshots img:hover {
-    transform: scale(1.05);
-  }
-
-  footer {
+    height:100vh;
     text-align:center;
-    padding:20px;
-    background:#222;
-    color:#888;
-    font-size:0.9em;
   }
 
-  @media(max-width:600px){
-    .screenshots img { width:90%; }
+  h1 {
+    font-size:3em;
+    margin-bottom:10px;
+    color:#ff4c4c;
+  }
+
+  h2 {
+    font-size:1.5em;
+    margin-bottom:40px;
+    color:#fff;
+  }
+
+  #cube {
+    width:100px;
+    height:100px;
+    background:#888;
+    margin-bottom:40px;
+    animation: rotateCube 5s infinite linear;
+    border-radius:5px;
+  }
+
+  @keyframes rotateCube {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  #chat {
+    position:fixed;
+    bottom:10px;
+    width:100%;
+    font-size:1.2em;
+    color:black;
+    pointer-events:none;
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Alpha Cube</h1>
-  <p>Un juego de curiosidad y descubrimiento en Roblox</p>
-</header>
+<h1>Coming Soon</h1>
+<h2>Un juego de curiosidad y misterio en Roblox</h2>
+<div id="cube"></div>
+<div id="chat"></div>
 
-<div class="hero">
-  <div class="hero-content">
-    <h2>Descubre lo que esconde el cubo...</h2>
-    <a href="https://www.roblox.com/games/tuJuegoID" target="_blank">Jugar Ahora</a>
-  </div>
-</div>
+<script>
+const chat = document.getElementById("chat");
 
-<section>
-  <h3>Sobre el juego</h3>
-  <p>Explora un mundo minimalista donde un solo cubo te observa. Tu curiosidad determinará lo que sucede. ¿Te atreves a descubrirlo?</p>
-</section>
+const messages = [
+  "¿qué haces aquí?",
+  "vete",
+  "¿POR QUÉ SIGUES?"
+];
 
-<section>
-  <h3>Pantallas del juego</h3>
-  <div class="screenshots">
-    <img src="https://i.imgur.com/qYlXU0p.png" alt="Pantalla 1">
-    <img src="https://i.imgur.com/1xC1aG6.png" alt="Pantalla 2">
-    <img src="https://i.imgur.com/7yZ0O7k.png" alt="Pantalla 3">
-  </div>
-</section>
+let index = 0;
 
-<section>
-  <h3>Links</h3>
-  <p>Juega en Roblox:</p>
-  <p><a href="https://www.roblox.com/games/tuJuegoID" target="_blank" style="color:#ff4c4c; text-decoration:none; font-weight:bold;">Ir al juego</a></p>
-</section>
+function showMessage() {
+  chat.textContent = messages[index];
+  index = (index + 1) % messages.length;
+  // aparece por 3 segundos
+  setTimeout(() => { chat.textContent = ""; }, 3000);
+}
 
-<footer>
-  &copy; 2026 Alpha Cube. Todos los derechos reservados.
-</footer>
+// cada 5-8 segundos un mensaje aparece
+setInterval(() => {
+  showMessage();
+}, Math.random() * 3000 + 5000);
+
+</script>
 
 </body>
 </html>
